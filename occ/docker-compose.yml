@@ -1,0 +1,16 @@
+version: "3.8"
+name: example
+
+services:
+  opencode:
+    build: .
+    ports:
+      - "4096:4096"
+    environment:
+      - OPENCODE_SERVER_PASSWORD=admin
+    volumes:
+      - opencode-data:/home/opencode
+    restart: unless-stopped
+
+volumes:
+  opencode-data:
